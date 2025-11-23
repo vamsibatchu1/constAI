@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Krane - Construction AI Agent Platform
+
+A modern Next.js dashboard application for deploying and managing AI agents in the construction space.
+
+## Features
+
+- 🏗️ **Construction-focused Dashboard** - Overview of agents, deployments, and site activities
+- 🤖 **Agent Management** - Monitor and manage AI agents across construction sites
+- 📊 **Real-time Analytics** - Track performance metrics, efficiency scores, and task completion
+- 🎨 **Modern UI** - Built with ShadCN UI components and Tailwind CSS
+- 📱 **Responsive Design** - Mobile-first approach with collapsible sidebar
+- ♿ **Accessible** - WCAG 2.1 compliant with proper ARIA attributes
+
+## Tech Stack
+
+- **Framework**: Next.js 16 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v4
+- **UI Components**: ShadCN UI
+- **Icons**: Lucide React
+- **Fonts**: Geist Sans & Geist Mono
 
 ## Getting Started
 
-First, run the development server:
+First, install the dependencies:
+
+```bash
+npm install
+```
+
+Then, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the dashboard.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+├── app/                      # Next.js app directory
+│   ├── layout.tsx           # Root layout
+│   ├── page.tsx             # Dashboard page
+│   └── globals.css          # Global styles
+├── components/
+│   ├── dashboard/           # Dashboard-specific components
+│   │   ├── app-sidebar.tsx  # Main sidebar component
+│   │   ├── dashboard-layout.tsx  # Dashboard layout wrapper
+│   │   ├── sidebar-nav.tsx  # Navigation items
+│   │   ├── stats-cards.tsx  # Statistics cards
+│   │   ├── agent-status-table.tsx  # Agent status table
+│   │   └── activity-feed.tsx       # Activity feed component
+│   └── ui/                  # ShadCN UI components
+└── lib/
+    └── utils.ts             # Utility functions
+```
 
-## Learn More
+## Available Scripts
 
-To learn more about Next.js, take a look at the following resources:
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Dashboard Sections
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Overview
+- **Dashboard**: Main overview with statistics and recent activity
+- **Agents**: Manage and monitor AI agents across construction sites
+- **Deployments**: Track active deployments and construction sites
 
-## Deploy on Vercel
+### Analytics
+- **Performance**: View performance metrics and analytics
+- **Activity**: Monitor real-time activity across all sites
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Management
+- **Projects**: Manage construction projects
+- **Team**: Team management and collaboration
+- **Settings**: Application settings and configuration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Development
+
+The project follows best practices:
+
+- Mobile-first responsive design
+- Accessible components with ARIA attributes
+- Type-safe with TypeScript
+- Consistent code style with ESLint
+- Component-based architecture
+
+## License
+
+MIT
