@@ -25,7 +25,7 @@ export function InputArea() {
   }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault()
       handleSend()
     }
@@ -34,7 +34,9 @@ export function InputArea() {
   React.useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.style.height = "auto"
-      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`
+      const scrollHeight = textareaRef.current.scrollHeight
+      const maxHeight = 72 // 3 lines * ~24px per line
+      textareaRef.current.style.height = `${Math.min(scrollHeight, maxHeight)}px`
     }
   }, [input])
 
@@ -47,7 +49,7 @@ export function InputArea() {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Ask anything or Type / for actions..."
-          className="min-h-[48px] max-h-[200px] resize-none border-0 focus:ring-0 focus-visible:ring-0 shadow-none"
+          className="min-h-[48px] max-h-[72px] resize-none border-0 focus:ring-0 focus-visible:ring-0 shadow-none overflow-y-auto"
           rows={1}
         />
         <div className="mt-2 flex items-center justify-between">
