@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { FileText, Download, Upload, AlertTriangle } from "lucide-react"
 import { useOnboarding, Material } from "../onboarding-context"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { ContentContainer } from "../chat/content-container"
 
 interface UploadZoneProps {
   step: 1 | 2 | 3
@@ -23,10 +24,28 @@ export function UploadZone({ step }: UploadZoneProps) {
 
     // Simulate processing
     setProcessing(true, 0)
+    
+    // Get file extension
+    const fileName = file.name
+    const fileExtension = fileName.split('.').pop()?.toLowerCase() || 'file'
+    const fileSize = `${(file.size / 1024 / 1024).toFixed(2)} MB`
+    
+    // Add message with loading action and content container
     addMessage({
       type: "agent",
-      content: `Got it! Analyzing your ${fileType === "procurement" ? "procurement log" : "schedule"}...`,
-      variant: "info",
+      content: `I've analyzed your ${fileType === "procurement" ? "procurement log" : "schedule"}.`,
+      loadingActions: [
+        { action: "reading", target: fileName },
+        { action: "extracting", target: "materials" },
+      ],
+      contentContainer: (
+        <ContentContainer
+          type="file"
+          name={fileName}
+          extension={fileExtension}
+          size={fileSize}
+        />
+      ),
     })
 
     // Simulate progress

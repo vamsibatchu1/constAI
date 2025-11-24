@@ -7,6 +7,7 @@ import { Check, AlertTriangle, Lightbulb, Info, Loader2 } from "lucide-react"
 import { Message, MessageAction, useOnboarding } from "../onboarding-context"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
+import { LoadingAction } from "./loading-action"
 
 interface AgentMessageProps {
   message: Message
@@ -53,8 +54,31 @@ export function AgentMessage({ message }: AgentMessageProps) {
 
   return (
     <div className="flex-1 space-y-2">
+      {/* Loading actions */}
+      {message.loadingActions && message.loadingActions.length > 0 && (
+        <div className="space-y-1">
+          {message.loadingActions.map((action, index) => (
+            <LoadingAction
+              key={index}
+              action={action.action}
+              target={action.target}
+              isComplete={action.isComplete}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Content container (file, code, etc.) */}
+      {message.contentContainer && (
+        <div className="my-2">
+          {message.contentContainer}
+        </div>
+      )}
+
       {/* Response text outside card */}
-      <div className="whitespace-pre-wrap text-sm text-[#1e293b]">{message.content}</div>
+      {message.content && (
+        <div className="whitespace-pre-wrap text-sm text-[#1e293b]">{message.content}</div>
+      )}
       
       {/* Card only for structured information */}
       {hasStructuredContent && (

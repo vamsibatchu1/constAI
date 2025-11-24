@@ -22,6 +22,12 @@ export interface Activity {
   materials: string[]
 }
 
+export interface LoadingActionData {
+  action: "reading" | "extracting" | "updating" | "browsing" | "downloading" | "uploading"
+  target: string
+  isComplete: boolean
+}
+
 export interface Message {
   id: string
   type: "agent" | "user"
@@ -31,6 +37,8 @@ export interface Message {
   actions?: MessageAction[]
   preview?: React.ReactNode
   checklist?: ChecklistItem[]
+  loadingActions?: LoadingActionData[]
+  contentContainer?: React.ReactNode
 }
 
 export interface MessageAction {
