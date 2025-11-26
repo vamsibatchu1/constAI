@@ -110,8 +110,8 @@ const initialState: OnboardingState = {
 
 export function OnboardingProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = React.useState<OnboardingState>(() => {
-    // Create welcome message with placeholder addMessage - will be replaced
-    const welcomeMsg = {
+    // Create welcome message - actions will be set up after context is available
+    const welcomeMsg: Message = {
       id: "welcome",
       type: "agent" as const,
       content: "👋 Welcome! I'm KAI, your construction assistant.\n\nI'll guide you through setting up \"Brigade Homes\" step by step.\n\nReady to begin?",

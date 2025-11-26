@@ -23,7 +23,7 @@ const iconMap: Record<ActionType, React.ComponentType<{ className?: string }>> =
 
 const actionTextMap: Record<ActionType, { loading: string; complete: string }> = {
   reading: { loading: "Reading", complete: "Read" },
-  extracting: { loading: "Extracting", complete: "Extracted" },
+  extracting: { loading: "Analyzing your document and extracting", complete: "Analyzed and extracted" },
   updating: { loading: "Updating", complete: "Updated" },
   browsing: { loading: "Browsing", complete: "Browsed" },
   downloading: { loading: "Downloading", complete: "Downloaded" },
@@ -40,6 +40,8 @@ export function LoadingAction({ action, target, isComplete = false }: LoadingAct
       <div className="flex h-5 w-5 shrink-0 items-center justify-center">
         {isComplete ? (
           <Check className="h-5 w-5 text-[#10b981]" />
+        ) : action === "extracting" ? (
+          <Loader2 className="h-5 w-5 text-black animate-spin" />
         ) : (
           <Icon className="h-5 w-5 text-black" />
         )}

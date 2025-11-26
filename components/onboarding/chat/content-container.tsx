@@ -52,7 +52,7 @@ export function ContentContainer(props: ContentContainerProps) {
     const extension = props.extension?.toUpperCase() || "FILE"
     
     return (
-      <Card className="!p-4 shadow-none gap-0 border border-gray-200 bg-gray-50">
+      <Card className="!p-4 shadow-none gap-0 border border-gray-200 bg-gray-50 inline-flex flex-col">
         <CardContent className="p-0">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white border border-gray-200">
